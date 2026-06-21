@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Local Markdown Editor</title>
+  <!-- SEO & Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Offline Markdown Editor with Live Preview, LaTeX, Mermaid and Highlight.js">
+  <!-- Stylesheets from local node_modules (completely offline) -->
+  <link rel="stylesheet" href="node_modules/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="node_modules/highlight.js/styles/github-dark.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Window titlebar and controls -->
+  <header class="titlebar">
+    <div class="window-title">
+      <span id="app-logo">✎</span>
+      <span id="file-title">Untitled.md</span>
+      <span id="modified-dot" class="hidden">•</span>
+    </div>
+    <div class="toolbar-buttons">
+      <button id="btn-new" title="New File (Ctrl+N)">
+        <span class="btn-icon">＋</span> New
+      </button>
+      <button id="btn-open" title="Open File (Ctrl+O)">
+        <span class="btn-icon">📁</span> Open
+      </button>
+      <button id="btn-save" title="Save File (Ctrl+S)">
+        <span class="btn-icon">💾</span> Save
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Work Area -->
+  <main class="editor-container" id="drop-zone">
+    <!-- Centered document content area -->
+    <div class="document-wrapper">
+      <div id="editor" tabindex="0">
+        <!-- Interactive blocks will be generated here -->
+      </div>
+      <div id="empty-state" class="empty-state">
+        <p>Start typing or drag-and-drop a <code>.md</code> file here to open it.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer / Status Bar -->
+  <footer class="statusbar">
+    <div class="status-left">
+      <span id="status-message">Ready</span>
+    </div>
+    <div class="status-right">
+      <span id="word-count">0 words</span>
+      <span class="status-sep">|</span>
+      <span id="line-count">0 lines</span>
+      <span class="status-sep">|</span>
+      <span id="file-path">No file open</span>
+    </div>
+  </footer>
+
+  <!-- Script logic -->
+  <script src="renderer.js"></script>
+</body>
+</html>

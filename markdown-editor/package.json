@@ -1,0 +1,20 @@
+{
+  "name": "local-markdown-editor",
+  "version": "1.0.0",
+  "description": "Advanced offline Markdown Editor with Obsidian-style WYSIWYG, LaTeX, Mermaid, and Syntax Highlighting",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "highlight.js": "^11.9.0",
+    "katex": "^0.16.9",
+    "markdown-it": "^14.1.0",
+    "mermaid": "^10.9.1"
+  },
+  "devDependencies": {
+    "electron": "^30.0.1"
+  },
+  "author": "Antigravity",
+  "license": "MIT"
+}

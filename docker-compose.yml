@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres_dwh:
+    image: postgres:16-alpine
+    container_name: postgres_ecommerce_dwh
+    environment:
+      POSTGRES_DB: ecommerce_dwh
+      POSTGRES_USER: dwh_admin
+      POSTGRES_PASSWORD: dwh_secure_pass_2026
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_dwh:/var/lib/postgresql/data
+    # Optimized configuration parameters for OLAP/Analytical workloads.
+    # Assuming a standard host system with ~16GB RAM, we allocate:
+    # - shared_buffers: 4GB (25% of RAM) for caching table blocks.
+    # - work_mem: 64MB per operation (allows large joins/sorts to stay in memory).
+    # - maintenance_work_mem: 1GB for fast index builds and partition creation.
+    # - effective_cache_size: 12GB (75% of RAM) to help the query planner make optimal decisions.
+    # - max_parallel_workers_per_gather: 4 (enables parallel processing of table scans).
+    # - max_parallel_workers: 8 (total parallel worker processes).
+    # - max_worker_processes: 10
+    # - random_page_cost: 1.1 (optimized for SSDs, making index scans more attractive to the optimizer).
+    # - effective_io_concurrency: 200 (optimized for SSD storage).
+    # - max_connections: 50 (OLAP typically requires fewer connections but more resources per connection).
+    command: >
+      postgres
+      -c shared_buffers=4GB
+      -c work_mem=64MB
+      -c maintenance_work_mem=1GB
+      -c effective_cache_size=12GB
+      -c max_parallel_workers_per_gather=4
+      -c max_parallel_workers=8
+      -c max_worker_processes=10
+      -c random_page_cost=1.1
+      -c effective_io_concurrency=200
+      -c max_connections=50
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dwh_admin -d ecommerce_dwh"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata_dwh:
+    driver: local

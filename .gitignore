@@ -1,0 +1,19 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Local databases/Docker
+.env
+pgdata_dwh/
+*.log
+node_modules/
+**/node_modules/
